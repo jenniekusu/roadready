@@ -24,29 +24,31 @@ interface RoadSceneProps {
   onVoiceToggle: () => void;
 }
 
-const ROAD_VIDEO_URL = "/roadready-uk-route-v2.mp4";
-const ROAD_POSTER_URL = "/roadready-route-poster.jpg";
+const ROAD_CLIPS = [
+  { start: 30, end: 150, label: "2-minute practice route" },
+] as const;
 
-export function RoadScene({ steering, indicator, braking, running, voiceEnabled, onVoiceToggle }: RoadSceneProps) {
+export function RoadScene({ clipIndex, steering, indicator, braking, running, voiceEnabled, onVoiceToggle }: RoadSceneProps) {
+  const videoId = "3QlvkSi7XKI";
+  const clip = ROAD_CLIPS[clipIndex % ROAD_CLIPS.length];
+  const videoUrl = `https://www.youtube.com/embed/${videoId}?start=${clip.start}&end=${clip.end}&autoplay=1&mute=1&controls=0&disablekb=1&playsinline=1&rel=0&loop=1&playlist=${videoId}`;
+
   return (
     <div className={`road-scene relative h-full min-h-[480px] overflow-hidden rounded-[30px] bg-[#09110e] ${running ? "is-driving" : ""} ${braking ? "is-braking" : ""}`}>
       <div
         role="img"
-        aria-label="Licensed UK driving route preview"
+        aria-label="Real UK driving route preview"
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${ROAD_POSTER_URL})` }}
+        style={{ backgroundImage: `url(https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg)` }}
       />
       {running && (
-        <video
-          src={ROAD_VIDEO_URL}
-          poster={ROAD_POSTER_URL}
-          title="Licensed UK driving practice route — front POV"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
+        <iframe
+          key={`${videoId}-${clip.start}`}
+          src={videoUrl}
+          title="Sidcup UK driving test route — front POV"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 border-0"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          referrerPolicy="strict-origin-when-cross-origin"
         />
       )}
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(5,12,9,.38)_0%,transparent_31%,transparent_62%,rgba(5,12,9,.72)_100%)]" />
@@ -67,7 +69,7 @@ export function RoadScene({ steering, indicator, braking, running, voiceEnabled,
         <div className="rounded-2xl bg-[#10221b]/82 px-5 py-3 text-right text-white backdrop-blur">
           <p className="text-[9px] font-bold uppercase tracking-[.18em] text-white/45">Steering angle</p>
           <p className="font-display text-3xl font-black">{steering > 3 ? `+${steering}` : steering}°</p>
-          <a href="https://www.pexels.com/license/" target="_blank" rel="noreferrer" className="mt-1 block text-[9px] font-bold text-white/40 hover:text-white">Licensed UK footage · Pexels</a>
+          <a href={`https://www.youtube.com/watch?v=${videoId}&t=${clip.start}s`} target="_blank" rel="noreferrer" className="mt-1 block text-[9px] font-bold text-white/40 hover:text-white">{clip.label}</a>
         </div>
       </div>
       {braking && <div className="pointer-events-none absolute inset-0 border-[12px] border-[#ff7146]/45" />}

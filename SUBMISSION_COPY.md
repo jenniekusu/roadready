@@ -84,9 +84,9 @@ Show the live event history, then briefly switch to the completed genuine run if
 
 ### Where does the road footage come from?
 
-"The submitted version uses two UK front-facing stock clips from Pexels. Their licence allows commercial use and modification; we combined, muted and re-encoded them into one assessment route and credit both creators. A production version would use original route footage captured specifically for validated training scenarios."
+"The prototype uses a front-facing UK driving sequence through a YouTube embed, so the source video is not bundled or redistributed by RoadReady. A production version would use original route footage captured specifically for validated training scenarios."
 
-**Prototype footage sources:** [London car POV by George Morina](https://www.pexels.com/video/point-of-view-of-car-driving-in-city-9882210/) and [Northern Ireland windshield POV by K](https://www.pexels.com/video/a-view-of-the-busy-road-from-the-windshield-of-a-car-3998668/), used under the [Pexels licence](https://www.pexels.com/license/).
+**Prototype footage source:** [Front-facing UK driving video on YouTube](https://www.youtube.com/watch?v=3QlvkSi7XKI), embedded from `00:30` to `02:30`.
 
 ## Devpost project story
 
