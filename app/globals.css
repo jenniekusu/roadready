@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #10221b;
+  --paper: #f4f2ea;
+  --acid: #c9ff4a;
+  --orange: #ff7146;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(201, 255, 74, 0.18), transparent 25rem),
+    var(--paper);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #5c46ff;
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  font-stretch: condensed;
+  letter-spacing: -0.055em;
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(16, 34, 27, 0.13) 1px, transparent 1px);
+  background-size: 17px 17px;
+}
+
+.roadready-shell {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 82% 12%, rgba(92, 70, 255, 0.22), transparent 28rem),
+    radial-gradient(circle at 10% 84%, rgba(201, 255, 74, 0.14), transparent 32rem),
+    linear-gradient(145deg, #07120e 0%, #0d2018 48%, #09130f 100%);
+}
+
+.roadready-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+.roadready-road-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(201,255,74,.08), inset 0 -80px 100px rgba(5,15,11,.12);
+}
+
+.roadready-quest-card {
+  background:
+    linear-gradient(135deg, rgba(92,70,255,.23), transparent 52%),
+    linear-gradient(155deg, rgba(24,52,41,.98), rgba(10,25,19,.98));
+  box-shadow: 0 24px 70px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.06);
+}
+
+.roadready-mark {
+  animation: roadready-mark 3.2s ease-in-out infinite;
+  box-shadow: 0 0 0 0 rgba(201,255,74,.18);
+}
+
+.camera-scan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(201, 255, 74, 0.12) 49%, rgba(201, 255, 74, 0.44) 50%, transparent 52%);
+  background-size: 100% 170px;
+  animation: camera-scan 4s linear infinite;
+  mix-blend-mode: screen;
+}
+
+.pulse-ring {
+  animation: pulse-ring 2.2s ease-out infinite;
+}
+
+.feedback-in {
+  animation: feedback-in 350ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+.progress-sweep {
+  transform-origin: left;
+  animation: progress-sweep var(--step-duration, 7000ms) linear both;
+}
+
+.road-scene {
+  --horizon-shift: 0px;
+  --road-rotation: 0deg;
+  --road-turn: 0%;
+}
+
+.road-sky {
+  background: linear-gradient(180deg, #70b9e1 0%, #bfe3ef 78%, #e6f0db 100%);
+}
+
+.road-cloud {
+  position: absolute;
+  height: 26px;
+  width: 96px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.72);
+  box-shadow: 27px -13px 0 2px rgba(255,255,255,.72), 52px 0 0 -3px rgba(255,255,255,.72);
+}
+
+.road-cloud-one { left: 13%; top: 18%; }
+.road-cloud-two { left: 53%; top: 10%; transform: scale(.72); opacity: .8; }
+
+.road-tree {
+  position: absolute;
+  bottom: 3%;
+  width: 44px;
+  height: 82px;
+  border-radius: 50% 50% 42% 42%;
+  background: #3f7048;
+  box-shadow: inset -11px -4px 0 rgba(0,0,0,.08);
+}
+
+.road-tree::after {
+  content: "";
+  position: absolute;
+  left: 19px;
+  bottom: -19px;
+  width: 7px;
+  height: 27px;
+  background: #6f4f35;
+}
+
+.road-house {
+  position: absolute;
+  bottom: 1%;
+  width: 72px;
+  height: 52px;
+  border-radius: 3px;
+  background: #efe6d2;
+  box-shadow: inset -9px 0 rgba(0,0,0,.06);
+}
+
+.road-house::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: -31px;
+  width: 0;
+  height: 0;
+  border-left: 44px solid transparent;
+  border-right: 44px solid transparent;
+  border-bottom: 34px solid #a95843;
+}
+
+.road-house span {
+  position: absolute;
+  left: 12px;
+  top: 20px;
+  width: 17px;
+  height: 21px;
+  background: #79a5b1;
+  box-shadow: 32px 0 #6e4a39;
+}
+
+.road-centre-line {
+  background: repeating-linear-gradient(180deg, white 0 11%, transparent 11% 24%);
+  animation: lane-flow 1.05s linear infinite;
+  animation-play-state: paused;
+}
+
+.road-object {
+  position: absolute;
+  bottom: 12%;
+  animation: roadside-flow 2.2s linear infinite;
+  animation-play-state: paused;
+}
+
+.road-object-left { left: 18%; animation-delay: -1.1s; }
+.road-object-right { right: 17%; }
+
+.road-bollard {
+  width: 14px;
+  height: 56px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, #fff 0 28%, #242c29 28% 47%, #fff 47%);
+  box-shadow: 0 7px 12px rgba(0,0,0,.18);
+}
+
+.road-scene.is-driving .road-centre-line,
+.road-scene.is-driving .road-object {
+  animation-play-state: running;
+}
+
+.road-scene.is-braking .road-centre-line,
+.road-scene.is-braking .road-object {
+  animation-duration: 3.8s;
+}
+
+.scene-progress {
+  transform-origin: left;
+  animation: progress-sweep 8000ms linear both;
+}
+
+@keyframes lane-flow {
+  from { background-position: 0 -95px; }
+  to { background-position: 0 0; }
+}
+
+@keyframes roadside-flow {
+  0% { transform: translateY(-150px) scale(.35); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: translateY(170px) scale(1.45); opacity: .95; }
+}
+
+@keyframes camera-scan {
+  from { background-position: 0 -170px; }
+  to { background-position: 0 calc(100% + 170px); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(.84); opacity: .75; }
+  75%, 100% { transform: scale(1.2); opacity: 0; }
+}
+
+@keyframes roadready-mark {
+  0%, 100% { transform: translateY(0) rotate(-2deg); box-shadow: 0 0 0 0 rgba(201,255,74,.18); }
+  50% { transform: translateY(-2px) rotate(2deg); box-shadow: 0 0 0 8px rgba(201,255,74,0); }
+}
+
+@keyframes feedback-in {
+  from { transform: translateY(10px) scale(.97); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
