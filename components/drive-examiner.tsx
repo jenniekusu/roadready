@@ -70,61 +70,65 @@ const SESSION_CODE = "DRIVE24";
 
 const ROUTE_LIBRARY: TestStep[] = [
   {
-    title: "Leave the parking area",
-    spoken: "Move off when the parking lane is clear.",
-    hint: "Check around the car before moving",
+    title: "Settle into the route",
+    spoken: "Join the road and build a safe view ahead.",
+    hint: "Establish a steady position",
     clipIndex: 0,
-    durationMs: 15_000,
-    routeLabel: "Follow the exit lane",
-    visualCue: "Move off and follow the yard exit",
+    durationMs: 10_000,
+    routeLabel: "Urban road ahead",
+    visualCue: "Settle into the traffic flow",
     direction: "forward",
     environment: "suburb",
     expectations: [],
   },
   {
-    title: "Large vehicle crossing",
-    spoken: "Hold back for the large vehicle.",
-    hint: "Brake early and leave space",
+    title: "Traffic building ahead",
+    spoken: "Keep a safe following distance as traffic builds.",
+    hint: "Read the traffic ahead",
     clipIndex: 0,
-    durationMs: 23_000,
-    routeLabel: "Give way to crossing traffic",
-    visualCue: "Tanker crossing — brake and wait",
+    durationMs: 16_000,
+    routeLabel: "Bus traffic ahead",
+    visualCue: "Create a safe following gap",
     direction: "forward",
     environment: "junction",
-    expectations: [{ id: "tanker-brake", label: "Vehicle held safely for the tanker", shortLabel: "Hold brake", kind: "brake", serious: true }],
+    expectations: [{ id: "city-gap-brake", label: "Following gap controlled", shortLabel: "Control the gap", kind: "brake", serious: true }],
   },
   {
-    title: "Emerge from the yard",
-    spoken: "At the exit, turn left when it is safe.",
-    hint: "Observe, signal, then steer",
+    title: "Pedestrian and side-road scan",
+    spoken: "Scan both pavements and side roads.",
+    hint: "Keep an active view around the road",
     clipIndex: 0,
-    durationMs: 17_000,
-    routeLabel: "Turn left at the exit",
-    visualCue: "Road edge — check, signal, turn left",
-    direction: "left",
+    durationMs: 14_000,
+    routeLabel: "Shops and side roads",
+    visualCue: "Scan the pavements and follow the road",
+    direction: "forward",
     environment: "junction",
     expectations: [
-      { id: "exit-right-check", label: "Right side checked", shortLabel: "Look right", kind: "head", direction: "right", serious: true },
-      { id: "exit-left-signal", label: "Left indicator used", shortLabel: "Signal left", kind: "indicator", direction: "left" },
-      { id: "exit-left-steer", label: "Left turn completed", shortLabel: "Steer left", kind: "steering", direction: "left" },
+      { id: "city-left-check", label: "Left pavement checked", shortLabel: "Scan left", kind: "head", direction: "left" },
+      { id: "city-right-check", label: "Right side road checked", shortLabel: "Scan right", kind: "head", direction: "right", serious: true },
+      { id: "city-left-curve", label: "Road line followed smoothly", shortLabel: "Follow the road", kind: "steering", direction: "left" },
     ],
   },
   {
-    title: "Industrial road",
-    spoken: "Continue ahead and maintain a steady position.",
-    hint: "Settle the car after the turn",
+    title: "Following city traffic",
+    spoken: "Keep your distance behind the bus and traffic.",
+    hint: "Leave room to stop",
     clipIndex: 0,
-    durationMs: 30_000,
-    routeLabel: "Continue straight",
-    visualCue: "Road clear — centre the steering",
+    durationMs: 16_000,
+    routeLabel: "Traffic ahead",
+    visualCue: "Maintain a safe gap",
     direction: "forward",
     environment: "suburb",
-    expectations: [],
+    expectations: [{ id: "bus-gap-brake", label: "Safe gap maintained", shortLabel: "Control the gap", kind: "brake" }],
   },
   {
-    title: "Side-road hazard scan", spoken: "Continue ahead and check the side roads.", hint: "Watch for vehicles emerging", clipIndex: 0, durationMs: 35_000,
-    routeLabel: "Continue through the industrial road", visualCue: "Side roads ahead — keep scanning", direction: "forward", environment: "junction",
-    expectations: [{ id: "industrial-right-check", label: "Right side road checked", shortLabel: "Look right", kind: "head", direction: "right" }],
+    title: "Wet town-centre traffic", spoken: "Adjust for the wet road and meeting traffic.", hint: "Scan both sides and create space", clipIndex: 0, durationMs: 30_000,
+    routeLabel: "Wet road and oncoming traffic", visualCue: "Read the road surface and meeting traffic", direction: "forward", environment: "village",
+    expectations: [
+      { id: "wet-road-left-check", label: "Left-side hazards checked", shortLabel: "Scan left", kind: "head", direction: "left" },
+      { id: "wet-road-right-check", label: "Oncoming traffic checked", shortLabel: "Scan right", kind: "head", direction: "right" },
+      { id: "wet-road-brake", label: "Speed adjusted for wet traffic", shortLabel: "Adjust speed", kind: "brake", serious: true },
+    ],
   },
 
   {
@@ -221,7 +225,7 @@ const ROUTE_LIBRARY: TestStep[] = [
   },
 ];
 
-// MVP: one continuous two-minute route. The five entries are silent scoring
+// MVP: one continuous 86-second route. The five entries are silent scoring
 // windows inside the same video, not separate user-facing stages.
 const STEPS = ROUTE_LIBRARY.slice(0, 5);
 
@@ -490,16 +494,16 @@ function VariantA({ controller }: { controller: TestController }) {
               <PairPhone controller={controller} />
               <div className="roadready-quest-card relative overflow-hidden rounded-[28px] border border-[#c9ff4a]/25 p-6">
                 <div className="absolute -right-8 -top-10 font-display text-[130px] font-black leading-none text-white/[.035]">R</div>
-                <p className="mb-3 text-[9px] font-black uppercase tracking-[.25em] text-[#c9ff4a]">Road quest 01 · Sidcup</p>
+                <p className="mb-3 text-[9px] font-black uppercase tracking-[.25em] text-[#c9ff4a]">Road quest 01 · UK urban route</p>
                 <h1 className="font-display text-5xl font-black leading-[.84] tracking-[-.04em]">Ready for the road,<br /><span className="text-[#c9ff4a]">not just the test.</span></h1>
-                <p className="mt-4 text-xs leading-5 text-white/50">One continuous two-minute front-POV route. Drive naturally: observations, steering, signals and braking are assessed silently in the background.</p>
+                <p className="mt-4 text-xs leading-5 text-white/50">One continuous 86-second front-POV route. Drive naturally: observations, steering, signals and braking are assessed silently in the background.</p>
                 <div className="mt-5 flex flex-wrap gap-2"><Toggle enabled={controller.voiceEnabled} onChange={controller.toggleVoice} label="Voice" inverse /><StartButton controller={controller} light /></div>
               </div>
             </>
           ) : (
             <>
               <div className="rounded-[28px] border border-white/10 bg-[#13241d]/92 p-5 shadow-xl backdrop-blur-xl">
-                <p className="text-[9px] font-black uppercase tracking-[.2em] text-[#c9ff4a]">Silent assessment · 2 minute route</p>
+                <p className="text-[9px] font-black uppercase tracking-[.2em] text-[#c9ff4a]">Silent assessment · 86 second route</p>
                 <h2 className="font-display mt-2 text-3xl font-black leading-[.95]">Read the road and drive naturally.</h2>
                 <p className="mt-3 text-xs leading-5 text-white/45">No prompts or answers are shown during the drive. Your observations and controls are checked against the road events, then reported at the end.</p>
               </div>

@@ -2,7 +2,9 @@
 
 **A phone-in-your-hands, AI-assisted mock driving test for practising how you read and respond to a real UK road.**
 
-RoadReady turns a laptop and a phone into a lightweight driving-practice setup. The learner follows one uninterrupted two-minute front-POV route, holds the phone like a steering wheel, and performs observations, signalling and braking naturally. Browser-based computer vision and controller inputs are assessed silently against events in the route; feedback appears after the drive instead of giving away answers while it is happening.
+Built for OpenAI Build Week with **OpenAI Codex using GPT-5.6**.
+
+RoadReady turns a laptop and a phone into a lightweight driving-practice setup. The learner follows one uninterrupted 86-second front-POV route, holds the phone like a steering wheel, and performs observations, signalling and braking naturally. Browser-based computer vision and controller inputs are assessed silently against events in the route; feedback appears after the drive instead of giving away answers while it is happening.
 
 > Hackathon MVP: one route, one focused assessment loop, no special simulator hardware.
 
@@ -21,13 +23,13 @@ It is designed as a repeatable practice aid between lessons—not as a replaceme
 
 ## Current MVP
 
-- **One continuous UK road route** — a two-minute front-facing POV segment from [this Sidcup driving video](https://www.youtube.com/watch?v=3QlvkSi7XKI), embedded from YouTube and played without procedural graphics or user-facing stages.
+- **One continuous UK road route** — an 86-second composite made from two explicitly licensed Pexels front-facing UK driving clips, played locally without procedural graphics or user-facing stages.
 - **Silent route-aware assessment** — fixed time windows correspond to known events in the selected footage. During the drive, RoadReady checks the learner's actions without displaying prompts, answers or assessment criteria.
 - **On-device observation detection** — MediaPipe Face Landmarker and Pose Landmarker run in the browser to detect head direction and simple movement signals. Webcam frames are not uploaded to an AI service.
 - **Phone-as-wheel controller** — hold a phone in landscape and rotate it like a steering wheel. Swipe **down for the left indicator**, swipe **up for the right indicator**, and hold both lower grips to apply the brake. Touch controls are available as a fallback.
 - **End-of-route feedback** — observations, steering, indicators and braking are combined into a score, driving faults and serious faults.
 - **Optional voice** — browser speech guidance is off by default and can be enabled when accessibility or demo conditions call for it.
-- **Demo assist** — an explicit presentation fallback that feeds successful inputs through the same scoring path when camera permission, phone sensors or venue connectivity are unreliable. It also compresses the five hidden assessment windows to about 40 seconds so a complete result can be shown inside a 90-second hackathon demo; the normal learner route remains two minutes.
+- **Demo assist** — an explicit presentation fallback that feeds successful inputs through the same scoring path when camera permission, phone sensors or venue connectivity are unreliable. It also compresses the five hidden assessment windows to about 40 seconds so a complete result can be shown inside a 90-second hackathon demo; the normal learner route follows the full 86-second footage.
 
 ## 90-second demo flow
 
@@ -50,13 +52,13 @@ Phone controller ── POST /api/controller/:session ──┐
                                                     ├── Assessment state machine ── Final report
 Webcam ── MediaPipe face + pose detection ──────────┤
                                                     │
-YouTube front-POV route ── fixed event windows ─────┘
+Licensed UK front-POV route ── fixed event windows ─┘
 ```
 
 1. The desktop creates a short controller session and displays its URL as a QR code.
 2. The phone sends steering angle, indicator state and brake state to the same Next.js app. The desktop polls the current in-memory controller state.
 3. MediaPipe models process webcam frames locally and emit observation signals such as left/right head direction.
-4. A small state machine divides the continuous two-minute video into hidden event windows. Only actions relevant to the active window can satisfy its assessment criteria.
+4. A small state machine divides the continuous 86-second video into hidden event windows. Only actions relevant to the active window can satisfy its assessment criteria.
 5. At the end, missed expectations are classified and converted into a simple prototype score and report.
 
 ### Stack
@@ -67,13 +69,13 @@ YouTube front-POV route ── fixed event windows ─────┘
 - Device Orientation API for motion steering
 - Browser `SpeechSynthesis` for optional voice
 - Same-origin Next.js route handlers and an in-memory session store for controller relay
-- YouTube embedded player for the real-road footage
+- Native HTML5 video playback for the bundled, licensed road footage
 
 No hosted generative-AI API is called while a learner is driving. The runtime “AI” component is the browser-based vision model used to interpret observations and movement.
 
-## How Codex contributed
+## How Codex and GPT-5.6 contributed
 
-OpenAI Codex was used as a hands-on product and engineering collaborator throughout the hackathon, not only to generate a starter scaffold. It materially helped to:
+RoadReady was built inside OpenAI Codex with **GPT-5.6 as the primary coding model**. GPT-5.6 reasoned across the desktop experience, phone controller, camera pipeline and assessment state machine; Codex provided the repository inspection, editing, browser testing and shell-validation loop that turned those decisions into a working product. Together they materially helped to:
 
 - turn the product idea into an end-to-end Next.js prototype spanning desktop, camera analysis and a separate mobile controller;
 - implement and iterate the MediaPipe face/pose pipeline, including camera lifecycle handling and GPU-to-CPU fallback;
@@ -85,13 +87,14 @@ OpenAI Codex was used as a hands-on product and engineering collaborator through
 
 The final product decisions—especially the single-route scope, silent assessment and physical phone gestures—were directed through rapid human feedback and tested in the working interface.
 
+GPT-5.6 is used in the build workflow rather than called by learners at runtime. During a drive, the only ML inference is the local MediaPipe vision pipeline described above; this keeps webcam frames on the learner's device and makes the prototype runnable without an API key.
+
 ## Run locally
 
 ### Requirements
 
 - Node.js **20.9 or newer**
 - A modern browser with camera support
-- Internet access for the embedded YouTube footage
 - Optional: a phone on the same network for the controller
 
 ### Install and start
@@ -139,19 +142,31 @@ For full phone controls:
 - RoadReady does not record or intentionally upload webcam frames.
 - Controller inputs are relayed to the same app and held only in an in-memory session; the prototype does not persist a driving history or user profile.
 - Voice guidance uses the browser's speech synthesis and is off by default.
-- The road footage is embedded from YouTube, so playback is subject to YouTube's own network requests, availability and privacy terms.
+- The road footage is bundled with the app under the source providers' Pexels licence; playback does not contact YouTube.
 - Demo assist is visibly labelled and intended for presentation resilience, not for producing a genuine learner assessment.
 
 ## Known limitations
 
-- The MVP is calibrated to one specific two-minute video segment. Assessment windows are authored against its timeline; RoadReady does **not yet** understand arbitrary road video in real time.
+- The MVP is calibrated to one specific 86-second video sequence. Assessment windows are authored against its timeline; RoadReady does **not yet** understand arbitrary road video in real time.
 - Vision signals are heuristic and can be affected by lighting, camera angle, occlusion, glasses, movement speed and individual posture.
 - Phone orientation behaviour and permission flows vary by device and browser; motion steering requires HTTPS.
 - The controller relay uses one fixed demo session and an in-memory store. It is suitable for a hackathon demo, not concurrent production users.
-- The embedded route depends on YouTube availability, autoplay policy and connectivity.
+- Browser autoplay policy may still require the learner to start the route with a user gesture; the bundled video itself has no external playback dependency.
 - The phone simulates intent and control inputs; it is not a physics-accurate vehicle simulator and provides no force feedback.
 - Scoring is a prototype teaching signal, not a validated measure of driving competence.
 
 ## Disclaimer
 
 RoadReady is an experimental educational prototype. It is **not** approved by the DVSA, does not reproduce an official UK practical driving test, and must not be used to decide whether someone is safe or legally qualified to drive. Learners should follow the Highway Code and practise on public roads only with the legally required supervision, insurance and suitable professional instruction.
+
+## Third-party assets
+
+- London car POV by [George Morina on Pexels](https://www.pexels.com/video/point-of-view-of-car-driving-in-city-9882210/).
+- Northern Ireland windshield POV by [K on Pexels](https://www.pexels.com/video/a-view-of-the-busy-road-from-the-windshield-of-a-car-3998668/).
+- Both clips are combined, trimmed, muted and re-encoded under the [Pexels licence](https://www.pexels.com/license/); the original stock files are not distributed separately.
+
+## License
+
+RoadReady's source code is released under the [MIT License](LICENSE).
+
+The bundled road footage is third-party content and is **not** covered by the MIT License. It remains subject to the [Pexels licence](https://www.pexels.com/license/) and the creator attribution listed above.
