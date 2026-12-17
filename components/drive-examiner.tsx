@@ -17,6 +17,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
+import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CameraAnalyser, CameraStatus, MotionSignal, SignalDirection } from "./camera-analyser";
@@ -472,7 +473,9 @@ function VariantA({ controller }: { controller: TestController }) {
       <header className="relative z-20 flex items-center justify-between border-b border-white/10 bg-[#07130f]/70 px-5 py-4 backdrop-blur-xl md:px-7">
         <Brand inverse />
         <div className="flex items-center gap-3">
-          <div className="hidden items-center gap-2 rounded-full border border-[#5c46ff]/35 bg-[#5c46ff]/15 px-4 py-2 text-[10px] font-black uppercase tracking-[.15em] text-[#c8beff] md:flex"><span className="h-2 w-2 animate-pulse rounded-full bg-[#c9ff4a]" /> Scene sync</div>
+          {process.env.NODE_ENV === "development" && controller.status === "setup" ?
+            <Link className="rounded-full border border-[#c9ff4a]/40 px-3 py-2 text-xs font-bold text-[#c9ff4a]" href="/junction">Junction lab ↗</Link> :
+            <div className="hidden items-center gap-2 rounded-full border border-[#5c46ff]/35 bg-[#5c46ff]/15 px-4 py-2 text-[10px] font-black uppercase tracking-[.15em] text-[#c8beff] md:flex"><span className="h-2 w-2 animate-pulse rounded-full bg-[#c9ff4a]" /> Scene sync</div>}
           <Toggle enabled={controller.demoAssist} onChange={() => controller.setDemoAssist((value) => !value)} label="Demo assist" inverse />
           <div className="rounded-full bg-[#c9ff4a] px-4 py-2 text-[#10221b]"><span className="font-display text-xl font-black">{controller.liveScore}</span><span className="ml-1 text-[9px] font-black uppercase tracking-widest">XP</span></div>
         </div>

@@ -1,8 +1,18 @@
 # RoadReady
 
-**A phone-in-your-hands, AI-assisted mock driving test for practising how you read and respond to a real UK road.**
+**Practise a UK driving-test junction at your desk.** A webcam tracks your hands and head while you follow a recorded road scene. Review your reactions against the traffic on the same timeline.
 
-Built for OpenAI Build Week with **OpenAI Codex using GPT-5.6**.
+## Junction Lab · camera demo
+
+The new [Studio demo](docs/junction-lab.md) focuses on one 24-second junction. Point at an indicator, bring your fists together to brake, or turn the virtual wheel with both hands. After the drive, replay the crossing to see when you checked each way. An early left signal and two head turns each way are worth 50 points each. Steering and braking are reviewed separately.
+
+- **Local first:** RoadReady processes webcam input and scores the drive locally. Head turns do not prove gaze or safe driving.
+- **Optional road analysis:** GPT-6.3 Astra can describe the road from up to nine sampled road frames per run, not the webcam feed. Studio preselects this option; uncheck it before starting to avoid API calls. Skydive is an optional external voice control for the on-screen buttons, not an embedded service.
+- **Running the demo:** Follow the [local setup instructions](docs/junction-lab.md#run-locally) for `/junction?studio=1`. The demo requires the matching, separately authorised Sidcup clip. It is not bundled or served in production. The tests and original route below do not require the private recording.
+
+## Original hackathon version
+
+Built for OpenAI Build Week with **OpenAI Codex using GPT-5.6**. This version is still available at `/?variant=A` and uses the YouTube embed instead of the local clip.
 
 RoadReady turns a laptop and a phone into a lightweight driving-practice setup. The learner follows one uninterrupted two-minute front-POV route, holds the phone like a steering wheel, and performs observations, signalling and braking naturally. Browser-based computer vision and controller inputs are assessed silently against events in the route; feedback appears after the drive instead of giving away answers while it is happening.
 
@@ -21,7 +31,7 @@ RoadReady makes that practice more active and accessible:
 
 It is designed as a repeatable practice aid between lessons—not as a replacement for an approved driving instructor or an official test.
 
-## Current MVP
+## Original phone-based MVP
 
 - **One continuous UK road route** — a two-minute front-facing Sidcup driving sequence embedded from YouTube, without procedural graphics or user-facing stages.
 - **Silent route-aware assessment** — fixed time windows correspond to known events in the selected footage. During the drive, RoadReady checks the learner's actions without displaying prompts, answers or assessment criteria.
@@ -71,7 +81,7 @@ YouTube UK front-POV route ── fixed event windows ──┘
 - Same-origin Next.js route handlers and an in-memory session store for controller relay
 - YouTube iframe playback for the front-facing road sequence
 
-No hosted generative-AI API is called while a learner is driving. The runtime “AI” component is the browser-based vision model used to interpret observations and movement.
+The original phone route runs without a hosted generative-AI API. The separate Junction Lab can optionally request road observations from Astra.
 
 ## How Codex and GPT-5.6 contributed
 
@@ -87,13 +97,13 @@ RoadReady was built inside OpenAI Codex with **GPT-5.6 as the primary coding mod
 
 The final product decisions—especially the single-route scope, silent assessment and physical phone gestures—were directed through rapid human feedback and tested in the working interface.
 
-GPT-5.6 is used in the build workflow rather than called by learners at runtime. During a drive, the only ML inference is the local MediaPipe vision pipeline described above; this keeps webcam frames on the learner's device and makes the prototype runnable without an API key.
+GPT-5.6 was used in the build workflow, not called by learners at runtime. The original route runs the MediaPipe pipeline locally without an API key.
 
 ## Run locally
 
 ### Requirements
 
-- Node.js **20.9 or newer**
+- Node.js **22.18 or newer** recommended for the app and TypeScript tests
 - A modern browser with camera support
 - Optional: a phone on the same network for the controller
 
@@ -142,7 +152,7 @@ For full phone controls:
 - RoadReady does not record or intentionally upload webcam frames.
 - Controller inputs are relayed to the same app and held only in an in-memory session; the prototype does not persist a driving history or user profile.
 - Voice guidance uses the browser's speech synthesis and is off by default.
-- The road sequence is played through a YouTube embed, so YouTube receives the normal requests associated with embedded playback.
+- The original route uses a YouTube embed, so YouTube receives normal playback requests. Junction Lab uses a local clip; if Astra is enabled and configured, sampled road frames and timestamps go to OpenAI. Separate voice-control software may see the screen and hear the microphone.
 - Demo assist is visibly labelled and intended for presentation resilience, not for producing a genuine learner assessment.
 
 ## Known limitations
